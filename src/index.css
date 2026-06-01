@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #885200;
+  --color-brand-amber: #eba554;
+  --color-interface-orange: #ff9d00;
+  --color-schematic-dot: #dac2ad;
+  --color-status-success: #22c55e;
+  --color-status-critical: #ef4444;
+  --color-surface-base: #f7f9fb;
+  --color-outline-variant: #dac2ad;
+  --color-on-surface-variant: #544433;
+  --color-on-surface-dark: #191c1e;
+}
+
+@layer utilities {
+  /* Subtle LED glow */
+  .technical-glow {
+    box-shadow: 0 0 12px rgba(255, 157, 0, 0.15);
+  }
+
+  .led-pulse {
+    animation: led-blink 1.5s infinite ease-in-out;
+  }
+
+  /* Dot Grid Background */
+  .dot-grid {
+    background-image: radial-gradient(rgba(218, 194, 173, 0.35) 1px, transparent 1.5px);
+    background-size: 20px 20px;
+  }
+
+  .dot-grid-fine {
+    background-image: radial-gradient(rgba(218, 194, 173, 0.2) 1px, transparent 1px);
+    background-size: 10px 10px;
+  }
+}
+
+@keyframes led-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.9);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+/* Custom styles for high quality interface details */
+.schematic-border {
+  border: 1px solid rgba(218, 194, 173, 0.5);
+}
+
+.scanline {
+  position: relative;
+}
+
+.scanline::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}

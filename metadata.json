@@ -1,0 +1,6 @@
+{
+  "name": "Muhammad Abdul Latif Portfolio",
+  "description": "Industrial Embedded Systems and IoT Engineer portfolio highlighting firmware development, telemetry, RS485 communication, and hardware design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
